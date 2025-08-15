@@ -1,0 +1,18 @@
+.selected {
+  background-color: rgba(59, 130, 246, 0.1) !important; /* Light blue, overrides alternating row color */
+}
+
+/* Ensure tooltips are hidden by default */
+.tooltip[data-tooltip="print-tooltip"],
+.tooltip[data-tooltip="delete-tooltip"] {
+  display: none;
+}
+
+/* Show tooltips on hover, positioned below buttons */
+div.group[data-tooltip="print-tooltip"]:hover ~ .tooltip[data-tooltip="print-tooltip"],
+div.group[data-tooltip="delete-tooltip"]:hover ~ .tooltip[data-tooltip="delete-tooltip"] {
+  display: block;
+  top: calc(100% + 8px); /* Position below button with 8px offset */
+  left: 50%;
+  transform: translateX(-50%);
+}

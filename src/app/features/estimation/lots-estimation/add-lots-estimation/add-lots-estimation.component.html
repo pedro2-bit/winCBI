@@ -1,0 +1,164 @@
+<!-- Notification toast -->
+<app-notification
+  [show]="notification.show"
+  [message]="notification.message"
+  [type]="notification.type"
+  (closed)="onNotificationClosed()"
+></app-notification>
+
+<!-- Page pour Ajout/Édition d'un lot -->
+<div class="container mx-auto p-8 mt-10">
+  <div class="bg-white rounded-lg shadow-md p-6">
+    <div class="flex justify-start border-b px-6 py-4 mb-6">
+      <h2 class="text-2xl font-semibold text-center w-full">Ajout d'un Lot Estimation</h2>
+    </div>
+
+    <!-- Section Identité du Lot -->
+    <div class="mb-6">
+      <h3 class="text-lg font-semibold text-center mb-4">Identité du Lot</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Numéro de Lot</label>
+          <select class="w-full px-3 py-2 border rounded-md bg-gray-100">
+            <option value="TEST FSA" selected>TEST FSA</option>
+            <option value="LOT 2">LOT 2</option>
+            <option value="LOT 3">LOT 3</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Identité du Lot</label>
+          <input type="text" value="TEST FSA P1" class="w-full px-3 py-2 border rounded-md bg-gray-100">
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Forêt</label>
+          <select class="w-full px-3 py-2 border rounded-md bg-gray-100">
+            <option value="TEST FSA" selected>TEST FSA</option>
+            <option value="FORET 2">FORET 2</option>
+            <option value="FORET 3">FORET 3</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Parcelle</label>
+          <select class="w-full px-3 py-2 border rounded-md bg-gray-100">
+            <option value="Parcelle 1" selected>Parcelle 1</option>
+            <option value="Parcelle 2">Parcelle 2</option>
+            <option value="Parcelle 3">Parcelle 3</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Article</label>
+          <input type="text" value="article" class="w-full px-3 py-2 border rounded-md bg-gray-100">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Coupe</label>
+          <input type="text" value="Coupe" class="w-full px-3 py-2 border rounded-md bg-gray-100">
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Paramètres de calcul -->
+    <div class="mb-6">
+      <h3 class="text-lg font-semibold text-center mb-4">Paramètres de calcul</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Mesure</label>
+          <select class="w-full px-3 py-2 border rounded-md bg-gray-100">
+            <option value="diametre" selected>Diamètre</option>
+            <option value="circonference">Circonférence</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Tarif Am. Feuillus</label>
+          <select class="w-full px-3 py-2 border rounded-md bg-gray-100">
+            <option value="TX1" selected>TX1</option>
+            <option value="TX2">TX2</option>
+            <option value="TX3">TX3</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Tarif Am. Résineux</label>
+          <select class="w-full px-3 py-2 border rounded-md bg-gray-100">
+            <option value="TX1" selected>TX1</option>
+            <option value="TX2">TX2</option>
+            <option value="TX3">TX3</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Taux d'écorce</label>
+          <div class="flex items-center">
+            <input type="checkbox" id="sans" class="mr-2" checked>
+            <label for="sans" class="text-sm">Sans</label>
+            <input type="checkbox" id="avec" class="mr-2 ml-4">
+            <label for="avec" class="text-sm">Avec</label>
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Saisie hauteur</label>
+          <select class="w-full px-3 py-2 border rounded-md bg-gray-100">
+            <option value="pas_de_hauteur" selected>Pas de hauteur</option>
+            <option value="hauteur_1">Hauteur 1</option>
+            <option value="hauteur_2">Hauteur 2</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Calcul du prix</label>
+          <div class="flex items-center">
+            <input type="checkbox" id="prestations_comprises" class="mr-2">
+            <label for="prestations_comprises" class="text-sm">Prestations comprises</label>
+            <input type="checkbox" id="prestations_non_comprises" class="mr-2 ml-4" checked>
+            <label for="prestations_non_comprises" class="text-sm">Prestations non comprises</label>
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Gestion de qualité</label>
+          <select class="w-full px-3 py-2 border rounded-md bg-gray-100">
+            <option value="qualite_1" selected>Qualité 1</option>
+            <option value="qualite_2">Qualité 2</option>
+            <option value="qualite_3">Qualité 3</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Coeff. ajustement</label>
+          <input type="number" value="1" class="w-full px-3 py-2 border rounded-md bg-gray-100">
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Vente -->
+    <div class="mb-6">
+  <h3 class="text-lg font-semibold text-center mb-4">Vente</h3>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">Lieu</label>
+      <input type="text" value="" class="w-full px-3 py-2 border rounded-md bg-gray-100">
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">Date</label>
+      <input type="date" value="2025-08-14" class="w-full px-3 py-2 border rounded-md bg-gray-100">
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">Vendeur</label>
+      <input type="text" value="" class="w-full px-3 py-2 border rounded-md bg-gray-100">
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">Prix d'achat</label>
+      <input type="text" value="prix d'achat" class="w-full px-3 py-2 border rounded-md bg-gray-100">
+    </div>
+  </div>
+</div>
+
+    <!-- Boutons de contrôle -->
+    <div class="flex justify-end space-x-3 pt-4">
+      <button type="button" (click)="backToPage('wincbi/estimation/lots-estimation')" class="px-4 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400">
+        Retour
+      </button>
+      <button type="button" class="px-4 py-2 bg-primary-light text-white rounded-md hover:bg-green-600">
+        Sauvegarder
+      </button>
+    </div>
+  </div>
+</div>

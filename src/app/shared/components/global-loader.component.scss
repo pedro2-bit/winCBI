@@ -1,0 +1,16 @@
+/* Loader styles for GlobalLoaderComponent - design system compliant */
+.global-loader-backdrop {
+  @apply absolute inset-0 z-50 flex items-center justify-center bg-white bg-opacity-80;
+}
+.global-loader-content {
+  @apply flex flex-col items-center justify-center gap-4;
+}
+.global-loader-spinner {
+  @apply animate-spin rounded-full border-4 border-emerald-500 border-t-transparent w-16 h-16 mb-4 shadow-lg;
+}
+.global-loader-title {
+  @apply text-emerald-700 font-bold text-xl mb-1 tracking-wide;
+}
+.global-loader-desc {
+  @apply text-gray-600 font-medium text-base text-center;
+}

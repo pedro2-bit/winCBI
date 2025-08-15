@@ -1,0 +1,54 @@
+<div class="min-h-screen bg-gray-50 flex">
+
+   <!-- Notification toast -->
+  <app-notification
+    [show]="notification.show"
+    [message]="notification.message"
+    [type]="notification.type"
+    (closed)="onNotificationClosed()"
+  ></app-notification>
+
+  
+  <!-- Main Content -->
+  <div class="flex-1">
+    <!-- Titlebar -->
+    <div class="bg-white shadow-sm">
+      <div class="flex items-center justify-between px-4 py-3">
+        <h1 class="text-xl font-semibold text-gray-800">Statistiques</h1>
+        <div class="flex items-center space-x-4"></div>
+      </div>
+    </div>
+    <!-- Loading State -->
+    <ng-container *ngIf="loading; else content">
+      <app-loading></app-loading>
+    </ng-container>
+    <ng-template #content>
+      <!-- Statistics Content -->
+      <div class="p-6">
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          <!-- Total Orders -->
+          <div class="bg-white rounded-lg p-6 shadow-sm">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-sm font-medium text-gray-600">{{ 'statistics.totalOrders' | translate }}</p>
+                <p class="text-2xl font-semibold text-gray-900">{{totalOrders}}</p>
+              </div>
+              <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center">
+                <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                </svg>
+              </div>
+            </div>
+            <div class="mt-4 flex items-center">
+              <span class="text-gray-500 text-sm">Total des commandes</span>
+            </div>
+          </div>
+          <!-- ...autres KPI Cards, charts, etc. ... -->
+        </div>
+        <!-- ...le reste du template inchangé... -->
+      </div>
+    </ng-template>
+  </div>
+</div>

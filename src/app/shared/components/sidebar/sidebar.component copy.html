@@ -1,0 +1,376 @@
+<aside 
+   [class.w-80]="!isCollapsed"
+   [class.w-20]="isCollapsed"
+   [class.translate-x-0]="isOpen"
+   [class.-translate-x-full]="!isOpen"
+   class="fixed mt-16 w-64 lg:static lg:translate-x-0 z-20 bg-customGreen text-white h-[calc(100vh-64px)] transition-all duration-300 ease-in-out overflow-y-auto">
+      <div class="mt-1 px-4 py-5">
+      </div>
+      
+      <nav class="mt-1 px-4">
+        <app-company-selector 
+          [selectedCompanyId]="selectedCompanyId"
+          [isCollapsed]="isCollapsed"
+          (companySelected)="onCompanySelected($event)"
+          (siteSelected)="onSiteSelected($event)"
+          (globalLoader)="onGlobalLoader($event)"
+        ></app-company-selector>
+        
+        <a routerLink="/wingf/dashboard" 
+           routerLinkActive="bg-primary/25" 
+           [ngClass]="{ 'bg-primary/25': isActiveLink('/app/dashboard') }"
+           class="flex items-center space-x-2 p-2 my-2 rounded-lg hover:bg-primary/25 transition-colors"
+           [class.justify-center]="isCollapsed">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+          <span *ngIf="!isCollapsed">{{ 'sidebar.Dashboard' | translate }}</span>
+        </a>
+        
+        <!-- GESTION -->
+        <div class="space-y-1">
+          <button 
+            (click)="toggleMenu('donnees')"
+            class="flex items-center justify-between w-full p-2 rounded-lg hover:bg-primary/25 transition-colors"
+            [class.justify-center]="isCollapsed">
+            <div class="flex items-center space-x-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                <path d="M3 3h4v4H3V3zm7 0h4v4h-4V3zm7 0h4v4h-4V3zM3 10h4v4H3v-4zm7 0h4v4h-4v-4zm7 0h4v4h-4v-4zM3 17h4v4H3v-4zm7 0h4v4h-4v-4zm7 0h4v4h-4v-4z"/>
+              </svg>
+              <span *ngIf="!isCollapsed" class="text-sm font-bold text-black tracking-wide">
+                {{ 'sidebar.forets' | translate }}
+              </span>
+            </div>
+            <svg 
+              *ngIf="!isCollapsed"
+              class="w-4 h-4 transition-transform duration-200 text-black" 
+              [class.rotate-180]="menuStates.donnees"
+              fill="none" 
+              stroke="currentColor" 
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          
+          <div 
+            class="space-y-1 pl-4 transition-all duration-200 overflow-hidden"
+            [class.max-h-0]="!menuStates.donnees"
+            [class.max-h-96]="menuStates.donnees">
+            <a routerLink="/app/wingf/forets"
+               routerLinkActive="bg-primary/25"
+               [ngClass]="{ 'bg-primary/25': isActiveLink('/app/wingf/forets') }"
+               class="flex items-center space-x-2 p-2 rounded-lg hover:bg-primary/25 transition-colors"
+               [class.justify-center]="isCollapsed">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="3" y="3" width="6" height="6" rx="1" />
+                <rect x="10" y="3" width="6" height="6" rx="1" />
+                <rect x="17" y="3" width="4" height="6" rx="1" />
+                <rect x="3" y="11" width="6" height="6" rx="1" />
+                <rect x="10" y="11" width="6" height="6" rx="1" />
+                <rect x="17" y="11" width="4" height="6" rx="1" />
+              </svg>
+              <span *ngIf="!isCollapsed">{{ 'sidebar.forets' | translate }}</span>
+            </a>
+            <a routerLink="/wingf/parcelles"
+               routerLinkActive="bg-primary/25"
+               [ngClass]="{ 'bg-primary/25': isActiveLink('/app/wingf/parcelles') }"
+               class="flex items-center space-x-2 p-2 rounded-lg hover:bg-primary/25 transition-colors"
+               [class.justify-center]="isCollapsed">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24" height="24" viewBox="0 0 24 24">
+                <path d="M4 4h12l-1.5 3L16 10H4v10H2V4h2z"/>
+              </svg>       
+              <span *ngIf="!isCollapsed">{{ 'sidebar.parcelles' | translate }}</span>
+            </a>
+            <a routerLink="/wingf/divisions"
+               routerLinkActive="bg-primary/25"
+               [ngClass]="{ 'bg-primary/25': isActiveLink('/app/wingf/divisions') }"
+               class="flex items-center space-x-2 p-2 rounded-lg hover:bg-primary/25 transition-colors"
+               [class.justify-center]="isCollapsed">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+              </svg>
+              <span *ngIf="!isCollapsed">{{ 'sidebar.divisions' | translate }}</span>
+            </a>
+            
+            
+        </div>
+           
+    
+
+        <!-- SÉPARATEUR VISUEL -->
+        <hr class="my-8 border-gray-400 dark:border-gray-600 py-2 ">
+
+        <!-- Sous-menu Quantité -->
+            <button 
+            (click)="toggleMenu('quantite')"
+            class="flex items-center justify-between w-full p-2 rounded-lg hover:bg-primary/25 transition-colors"
+            [class.justify-center]="isCollapsed">
+            <div class="flex items-center space-x-2">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor"
+                  viewBox="0 0 24 24" class="w-6 h-6 text-black">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M3 4a1 1 0 011-1h9l4 4v13a1 1 0 01-1 1H4a1 1 0 01-1-1V4z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M13 3v5h5" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M12 11.25l1.176 2.384 2.635.383-1.905 1.857.45 2.625L12 17.5l-2.356 1.25.45-2.625-1.905-1.857 2.635-.383L12 11.25z" />
+              </svg>
+
+              <span *ngIf="!isCollapsed" class="text-sm font-bold text-black tracking-wide">
+                {{ 'sidebar.qualite' | translate }}
+              </span>
+            </div>
+            <svg 
+              *ngIf="!isCollapsed"
+              class="w-4 h-4 transition-transform duration-200 text-black" 
+              [class.rotate-180]="menuStates.quantite"
+              fill="none" 
+              stroke="currentColor" 
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div 
+      class="space-y-1 pl-8 transition-all duration-200 overflow-hidden"
+      [class.max-h-0]="!menuStates.quantite"
+      [class.max-h-96]="menuStates.quantite">
+
+   <!-- Lien pour "Famille de Qualité" -->
+   <a routerLink="/app/quantite/list"
+      routerLinkActive="bg-primary/25"
+      [ngClass]="{ 'bg-primary/25': isActiveLink('/app/quantite/list') }"
+      class="flex items-center space-x-2 p-2 rounded-lg hover:bg-primary/25 transition-colors"
+      [class.justify-center]="isCollapsed">
+<svg fill="black" height="40px" width="40px" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-512 -512 1536.00 1536.00" xml:space="preserve" transform="matrix(-1, 0, 0, 1, 0, 0)" stroke="black" stroke-width="0.00512">
+   <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+   <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round" stroke="#CCCCCC" stroke-width="8.192">
+      <g>
+         <g>
+            <path d="M265.532,182.712c1.065-5.26,1.598-10.527,1.598-15.755c0-27.342-13.119-52.217-34.99-67.723 c1.065-5.26,1.598-10.527,1.598-15.755C233.739,37.446,196.293,0,150.261,0c-46.032,0-83.478,37.446-83.478,83.478 c0,5.228,0.533,10.495,1.598,15.755c-21.87,15.506-34.99,40.381-34.99,67.723c0,5.228,0.533,10.495,1.598,15.755 C13.119,198.217,0,223.093,0,250.435c0,46.032,37.446,83.478,83.478,83.478h133.565c46.032,0,83.478-37.446,83.478-83.478 C300.522,223.093,287.402,198.217,265.532,182.712z"></path>
+         </g>
+      </g>
+      <g>
+         <g>
+            <path d="M477.01,182.712c1.065-5.26,1.598-10.527,1.598-15.755c0-27.342-13.119-52.217-34.99-67.723 c1.065-5.26,1.598-10.527,1.598-15.755C445.217,37.446,407.771,0,361.739,0c-46.032,0-83.478,37.446-83.478,83.478 c0,5.228,0.533,10.495,1.598,15.755c-0.275,0.195-0.509,0.429-0.78,0.626c14.796,20.97,21.845,45.372,21.432,68.956 c21.185,21.576,33.402,50.869,33.402,81.62c0,32.689-13.527,62.247-35.233,83.478h129.842c46.032,0,83.478-37.446,83.478-83.478 C512,223.093,498.881,198.217,477.01,182.712z"></path>
+         </g>
+      </g>
+      <g>
+         <g>
+            <path d="M495.304,411.826h-83.478v-44.522H311.652v44.522H200.348v-44.522H100.174v44.522H16.696 C7.479,411.826,0,419.299,0,428.522c0,9.223,7.479,16.696,16.696,16.696c193.832,0,212.945,0,478.609,0 c9.217,0,16.696-7.473,16.696-16.696C512,419.299,504.521,411.826,495.304,411.826z"></path>
+         </g>
+      </g>
+      <g>
+         <g>
+            <path d="M317.217,478.609H194.783c-9.217,0-16.696,7.473-16.696,16.696c0,9.223,7.479,16.696,16.696,16.696h122.435 c9.217,0,16.696-7.473,16.696-16.696C333.913,486.082,326.435,478.609,317.217,478.609z"></path>
+         </g>
+      </g>
+      <g>
+         <g>
+            <path d="M128,478.609H16.696C7.479,478.609,0,486.082,0,495.304C0,504.527,7.479,512,16.696,512H128 c9.217,0,16.696-7.473,16.696-16.696C144.696,486.082,137.217,478.609,128,478.609z"></path>
+         </g>
+      </g>
+      <g>
+         <g>
+            <path d="M495.304,478.609H384c-9.217,0-16.696,7.473-16.696,16.696c0,9.223,7.479,16.696,16.696,16.696h111.304 c9.217,0,16.696-7.473,16.696-16.696C512,486.082,504.521,478.609,495.304,478.609z"></path>
+         </g>
+      </g>
+   </g>
+</svg>
+      <span *ngIf="!isCollapsed" class="whitespace-nowrap"> {{ 'sidebar.Famille_qualite' | translate }}</span>
+              </a>
+                  <a routerLink="/app/quantite/add"
+                    routerLinkActive="bg-primary/25"
+                    [ngClass]="{ 'bg-primary/25': isActiveLink('/app/quantite/add') }"
+                    class="flex items-center space-x-2 p-2 rounded-lg hover:bg-primary/25 transition-colors"
+                    [class.justify-center]="isCollapsed">
+                    <svg width="24px" height="20px"  fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round"  d="M1 6h18M6 10h12M9 14h6M5 18h14" />
+                    </svg>
+                    <span *ngIf="!isCollapsed">{{ 'sidebar.qualite' | translate }}</span>
+                  </a>
+            </div>
+        <!-- Sous-menu Essences -->
+            <button 
+              (click)="toggleMenu('essence')"
+              class="flex items-center justify-between w-full p-2 rounded-lg hover:bg-primary/25 transition-colors"
+              [class.justify-center]="isCollapsed">
+              <div class="flex items-center space-x-2">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24" class="w-6 h-6 text-black">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 3v1m0 16v1m6.364-12.364l-.707.707M5.343 17.657l-.707.707M21 12h-1M4 12H3m16.364 4.364l-.707-.707M5.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+                </svg>
+
+                <span *ngIf="!isCollapsed" class="text-sm font-bold text-black tracking-wide">
+                  {{ 'sidebar.Essences' | translate }}
+                </span>
+              </div>
+              <svg 
+                *ngIf="!isCollapsed"
+                class="w-4 h-4 transition-transform duration-200 text-black" 
+                [class.rotate-180]="menuStates.essence"
+                fill="none" 
+                stroke="currentColor" 
+                viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div 
+              class="space-y-1 pl-8 transition-all duration-200 overflow-hidden"
+              [class.max-h-0]="!menuStates.essence"
+              [class.max-h-96]="menuStates.essence">
+              <a routerLink="/app/essences/provenances"
+                routerLinkActive="bg-primary/25"
+                [ngClass]="{ 'bg-primary/25': isActiveLink('/app/essences/provenances') }"
+                class="flex items-center space-x-2 p-2 rounded-lg hover:bg-primary/25 transition-colors"
+                [class.justify-center]="isCollapsed">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span *ngIf="!isCollapsed" class="whitespace-nowrap">{{ 'sidebar.Provenances' | translate }}</span>
+              </a>
+              <a routerLink="/app/essences/list"
+              routerLinkActive="bg-primary/25"
+              [ngClass]="{ 'bg-primary/25': isActiveLink('/app/essences/list') }"
+              class="flex items-center space-x-2 p-2 rounded-lg hover:bg-primary/25 transition-colors"
+              [class.justify-center]="isCollapsed">
+              
+              <!-- Icône arbre (essence naturelle) -->
+            <svg width="20px" height="20px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="black" stroke="black">
+              <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+              <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round" stroke="#CCCCCC" stroke-width="0.0"></g>
+              <g id="SVGRepo_iconCarrier">
+                  <path d="M12,20a6,6,0,0,1-6-6c0-4,6-10.8,6-10.8S18,10,18,14A6,6,0,0,1,12,20Z"></path>
+              </g>
+            </svg>
+              <span *ngIf="!isCollapsed" class="whitespace-nowrap">
+                {{ 'sidebar.Essences' | translate }}
+              </span>
+            </a>
+
+              <a routerLink="/app/essences/restriction-qualite"
+                routerLinkActive="bg-primary/25"
+                [ngClass]="{ 'bg-primary/25': isActiveLink('/app/essences/restriction-qualite') }"
+                class="flex items-center space-x-2 p-2 rounded-lg hover:bg-primary/25 transition-colors"
+                [class.justify-center]="isCollapsed">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2L2 22h20L12 2z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6M9 16h6" />
+            </svg>
+                <span *ngIf="!isCollapsed" class="whitespace-nowrap">{{ 'sidebar.Restriction_qualite' | translate }}</span>
+              </a>
+            </div>      
+
+          <button 
+            (click)="toggleMenu('cubage')"
+            class="flex items-center justify-between w-full p-2 rounded-lg hover:bg-primary/25 transition-colors"
+            [class.justify-center]="isCollapsed">
+            <div class="flex items-center space-x-2">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor"
+                  viewBox="0 0 24 24" class="w-6 h-6 text-black">
+                <!-- Cube -->
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M9 4.5L3 7.5v9l6 3 6-3v-9l-6-3z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M9 4.5v9l6 3m-6-3l-6-3" />
+                <!-- Étiquette prix -->
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M16 3h5v5l-6.5 6.5a1.5 1.5 0 01-2.121 0l-2.379-2.379a1.5 1.5 0 010-2.121L16 3z" />
+                <circle cx="19" cy="5" r="1" fill="currentColor" />
+              </svg>
+
+              <span *ngIf="!isCollapsed" class="text-sm font-bold text-black tracking-wide whitespace-nowrap">
+                {{ 'sidebar.Tarifs_cubage' | translate }}
+              </span>
+            </div>
+              <svg 
+                *ngIf="!isCollapsed"
+                class="w-4 h-4 transition-transform duration-200 text-black" 
+                [class.rotate-180]="menuStates.quantite"
+                fill="none" 
+                stroke="currentColor" 
+                viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+          </button>
+          <div 
+            class="space-y-1 pl-8 transition-all duration-200 overflow-hidden"
+            [class.max-h-0]="!menuStates.cubage"
+            [class.max-h-96]="menuStates.cubage">
+            <a routerLink="/app/quantite/list"
+              routerLinkActive="bg-primary/25"
+              [ngClass]="{ 'bg-primary/25': isActiveLink('/app/quantite/list') }"
+              class="flex items-center space-x-2 p-2 rounded-lg hover:bg-primary/25 transition-colors"
+              [class.justify-center]="isCollapsed">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h18v18H3V3z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9h18" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15h18" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v18" />
+              </svg>
+              <span *ngIf="!isCollapsed" class="whitespace-nowrap">{{ 'sidebar.Tarifs_cubage' | translate }}</span>
+            </a>
+            <a routerLink="/app/quantite/add"
+              routerLinkActive="bg-primary/25"
+              [ngClass]="{ 'bg-primary/25': isActiveLink('/app/quantite/add') }"
+              class="flex items-center space-x-2 p-2 rounded-lg hover:bg-primary/25 transition-colors"
+              [class.justify-center]="isCollapsed">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2c-3.313 0-6 2.687-6 6 0 1.5.5 3 1.5 4.5S12 12 12 12s3 0 4.5-1.5S18 9.687 18 8c0-3.313-2.687-6-6-6z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 20h16v-2H4v2z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 20V10" />
+              </svg>
+              <span *ngIf="!isCollapsed" class="whitespace-nowrap">
+                {{ 'sidebar.Tarifs_cubage_essence' | translate }}
+              </span>
+            </a>
+          </div>
+
+          <!-- Sous-menu Dimension (Classe de Dimension) -->
+            <button 
+              (click)="toggleMenu('dimension')"
+              class="flex items-center justify-between w-full p-2 rounded-lg hover:bg-primary/25 transition-colors"
+              [class.justify-center]="isCollapsed">
+              <div class="flex items-center space-x-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+              </svg>
+              <span *ngIf="!isCollapsed" class="text-sm font-bold text-black tracking-wide whitespace-nowrap">
+                {{ 'sidebar.Classes_dimension' | translate }}
+              </span>
+            </div>
+              <svg 
+                *ngIf="!isCollapsed"
+                class="w-4 h-4 transition-transform duration-200 text-black" 
+                [class.rotate-180]="menuStates.dimension"
+                fill="none" 
+                stroke="currentColor" 
+                viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div 
+              class="space-y-1 pl-8 transition-all duration-200 overflow-hidden"
+              [class.max-h-0]="!menuStates.dimension"
+              [class.max-h-96]="menuStates.dimension">
+              <a routerLink="/app/dimension/classe-diametre"
+              routerLinkActive="bg-primary/25"
+              [ngClass]="{ 'bg-primary/25': isActiveLink('/app/dimension/classe-diametre') }"
+              class="flex items-center space-x-2 p-2 rounded-lg hover:bg-primary/25 transition-colors"
+              [class.justify-center]="isCollapsed">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" stroke-width="2" />
+                <circle cx="12" cy="12" r="5" stroke-width="2" />
+                <circle cx="12" cy="12" r="2" stroke-width="2" />
+              </svg>
+              <span *ngIf="!isCollapsed" class="whitespace-nowrap">
+                {{ 'sidebar.Classes_diametre' | translate }}
+              </span>
+            </a>
+            </div>
+        </div>
+      </nav>
+</aside>

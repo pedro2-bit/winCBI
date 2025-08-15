@@ -1,0 +1,13 @@
+.bg-customGreen {
+  background-color: #d4d6d9; /* Teal color from the image */
+  color: #5486b5; /* Ensure text remains readable */
+}
+
+a {
+  color: black; /* Apply the same teal color to sub-links */
+}
+
+a:hover {
+  background-color: #ddd; /* Optional: Match hover effect */
+  color: black; /* Ensure text readability on hover */
+}
